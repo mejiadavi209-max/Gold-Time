@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gold Time — Relojería de Lujo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #7D6900;
+    --gold-light: #9A8210;
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --gray-light: #e8e8e8;
+    --gray-mid: #b0b0b0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    color: var(--black);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── FADE TRANSITIONS BETWEEN SECTIONS ── */
+  section {
+    position: relative;
+  }
+
+  /* soft gradient bridges at top of each section */
+  #sobre-nosotros::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--white), #7D6900);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #tienda::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(to bottom, #7D6900, var(--white));
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #servicios::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--white), #7D6900);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #plan-de-precios::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(to bottom, #7D6900, var(--white));
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #contactanos::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--white), var(--black));
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: #222;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .anim {
+    opacity: 0;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .anim.fade-up   { transform: translateY(36px); }
+  .anim.fade-left { transform: translateX(-36px); }
+  .anim.fade-right{ transform: translateX(36px); }
+  .anim.fade-in   { transform: none; }
+  .anim.scale-in  { transform: scale(0.94); }
+
+  .anim.visible {
+    opacity: 1;
+    transform: none !important;
+  }
+
+  /* stagger delays */
+  .d1 { transition-delay: 0.08s; }
+  .d2 { transition-delay: 0.18s; }
+  .d3 { transition-delay: 0.28s; }
+  .d4 { transition-delay: 0.38s; }
+  .d5 { transition-delay: 0.48s; }
+  .d6 { transition-delay: 0.58s; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    padding: 0 2.5rem;
+    height: 72px;
+    gap: 2rem;
+    transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  nav.scrolled {
+    box-shadow: 0 2px 24px rgba(0,0,0,0.08);
+  }
+
+  .nav-logo {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+
+  .nav-logo:hover { transform: rotate(10deg) scale(1.05); }
+  .nav-logo img { width: 100%; height: 100%; object-fit: cover; }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    flex: 1;
+  }
+
+  .nav-links a {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    color: var(--black);
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .nav-icon {
+    background: none; border: none; cursor: pointer;
+    font-size: 22px; color: var(--black);
+    display: flex; align-items: center;
+    padding: 4px;
+    transition: color 0.2s, transform 0.2s;
+  }
+
+  .nav-icon:hover { color: var(--gold); transform: scale(1.12); }
+
+  .nav-phone {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--black);
+  }
+
+  .btn-contact-nav {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--gray-light);
+    color: var(--black);
+    border: none;
+    padding: 10px 22px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s, transform 0.2s;
+    text-decoration: none;
+  }
+
+  .btn-contact-nav:hover {
+    background: var(--black);
+    color: var(--white);
+    transform: translateY(-1px);
+  }
+
+  /* ── HERO ── */
+  #inicio {
+    padding-top: 72px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    gap: 1.5rem;
+    overflow: hidden;
+  }
+
+  .hero-tagline {
+    font-family: 'Crimson Pro', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: #666;
+    letter-spacing: 0.06em;
+  }
+
+  .hero-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(80px, 14vw, 180px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--black);
+  }
+
+  /* hero letter animation */
+  .hero-letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: letterIn 0.6s ease forwards;
+  }
+
+  @keyframes letterIn {
+    to { opacity: 1; transform: none; }
+  }
+
+  .hero-subtitle {
+    font-family: 'Crimson Pro', serif;
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 300;
+    color: var(--black);
+    max-width: 700px;
+  }
+
+  .btn-discover {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--gray-light);
+    color: #666;
+    border: none;
+    padding: 16px 48px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, transform 0.25s, box-shadow 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 0.5rem;
+  }
+
+  .btn-discover:hover {
+    background: var(--black);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  }
+
+  /* ── ABOUT ── */
+  #sobre-nosotros {
+    background: var(--gold);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 90vh;
+    padding-top: 60px;
+  }
+
+  .about-left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+  }
+
+  .about-circle {
+    width: min(380px, 80%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .about-circle:hover {
+    transform: scale(1.03);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  }
+
+  .about-circle-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    color: var(--white);
+    letter-spacing: 0.04em;
+  }
+
+  .about-circle-sub {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: var(--gray-mid);
+    text-transform: uppercase;
+  }
+
+  .about-right {
+    padding: 5rem 4rem 5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .section-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+  }
+
+  .section-title-white {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    color: var(--white);
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .about-divider {
+    width: 80px;
+    height: 2px;
+    background: rgba(255,255,255,0.35);
+  }
+
+  .about-desc {
+    font-family: 'Crimson Pro', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.75;
+    max-width: 480px;
+  }
+
+  .about-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .about-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .about-num {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--gray-light);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--black);
+    flex-shrink: 0;
+    transition: background 0.3s, transform 0.3s;
+  }
+
+  .about-item:hover .about-num {
+    background: var(--white);
+    transform: scale(1.08);
+  }
+
+  .about-item-content { flex: 1; }
+
+  .about-item-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .about-item-text {
+    font-family: 'Crimson Pro', serif;
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.6;
+  }
+
+  /* ── COLLECTIONS ── */
+  #tienda {
+    padding: 7rem 2rem 6rem;
+    text-align: center;
+    background: var(--white);
+  }
+
+  .section-label-dark {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #888;
+  }
+
+  .section-title-dark {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(48px, 8vw, 96px);
+    color: var(--black);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    margin-top: 0.25rem;
+  }
+
+  .section-divider {
+    width: 120px;
+    height: 2px;
+    background: var(--black);
+    margin: 1.5rem auto;
+  }
+
+  .section-subtitle {
+    font-family: 'Crimson Pro', serif;
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 300;
+    color: var(--black);
+    max-width: 700px;
+    margin: 0 auto 3.5rem;
+    line-height: 1.6;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    max-width: 1100px;
+    margin: 0 auto;
+    background: #ddd;
+    border: 1px solid #ddd;
+  }
+
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 2rem;
+    gap: 1.25rem;
+    text-align: center;
+    background: var(--white);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    cursor: default;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+    z-index: 2;
+    position: relative;
+  }
+
+  .product-card.dark { background: var(--black); }
+  .product-card.gold-bg { background: var(--gold); }
+
+  .product-img-circle {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: var(--black);
+    flex-shrink: 0;
+    transition: transform 0.4s ease;
+    overflow: hidden;
+  }
+  .product-img-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-card:hover .product-img-circle {
+    transform: scale(1.06);
+  }
+
+  .product-card.dark .product-img-circle { background: var(--white); }
+  .product-card.gold-bg .product-img-circle { background: var(--black); }
+
+  .product-name {
+    font-family: 'Anton', sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.05em;
+    color: var(--black);
+  }
+
+  .product-card.dark .product-name,
+  .product-card.gold-bg .product-name { color: var(--white); }
+
+  .product-desc {
+    font-family: 'Crimson Pro', serif;
+    font-size: 15px;
+    font-weight: 300;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  .product-card.dark .product-desc { color: rgba(255,255,255,0.68); }
+  .product-card.gold-bg .product-desc { color: rgba(255,255,255,0.8); }
+
+  .product-price {
+    font-family: 'Crimson Pro', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--black);
+  }
+
+  .product-card.dark .product-price,
+  .product-card.gold-bg .product-price { color: var(--white); }
+
+  /* ── TABS ── */
+  .collection-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--gray-mid);
+    border: 2px solid var(--gray-mid);
+    padding: 8px 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 100px;
+  }
+  .tab-btn:hover {
+    color: var(--black);
+    border-color: var(--black);
+  }
+  .tab-btn.active {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+  }
+  .tab-content {
+    display: none;
+  }
+  .tab-content.active {
+    display: grid;
+    animation: fadeInTab 0.5s ease forwards;
+  }
+  @keyframes fadeInTab {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SERVICES ── */
+  #servicios {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    min-height: 80vh;
+    background: var(--gold);
+    padding-top: 60px;
+  }
+
+  .services-left {
+    padding: 5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .services-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(48px, 6vw, 80px);
+    color: var(--white);
+    line-height: 0.95;
+    letter-spacing: 0.03em;
+  }
+
+  .services-desc {
+    font-family: 'Crimson Pro', serif;
+    font-size: 17px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.82);
+    max-width: 340px;
+    line-height: 1.75;
+  }
+
+  .btn-contact-services {
+    display: inline-block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.12);
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.38);
+    padding: 13px 28px;
+    cursor: pointer;
+    text-decoration: none;
+    width: fit-content;
+    transition: background 0.3s, transform 0.25s;
+  }
+
+  .btn-contact-services:hover {
+    background: rgba(255,255,255,0.26);
+    transform: translateY(-1px);
+  }
+
+  .services-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(0,0,0,0.18);
+    align-content: start;
+  }
+
+  .service-card {
+    background: var(--gray-light);
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+
+  .service-card:hover {
+    background: #f0f0f0;
+    transform: translateY(-3px);
+  }
+
+  .service-icon {
+    width: 64px; height: 64px;
+    border-radius: 8px;
+    background: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.3s, transform 0.3s;
+  }
+
+  .service-card:hover .service-icon {
+    background: var(--gold);
+    transform: scale(1.08);
+  }
+
+  .service-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--black);
+  }
+
+  .service-text {
+    font-family: 'Crimson Pro', serif;
+    font-size: 15px;
+    font-weight: 300;
+    color: #444;
+    line-height: 1.6;
+  }
+
+  /* ── PRICING ── */
+  #plan-de-precios {
+    padding: 7rem 2rem 6rem;
+    text-align: center;
+    background: var(--white);
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    max-width: 1100px;
+    margin: 0 auto;
+    background: #ddd;
+    border: 1px solid #ddd;
+    text-align: left;
+  }
+
+  .pricing-card {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .pricing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.10);
+    position: relative;
+    z-index: 2;
+  }
+
+  .pricing-card.dark-card { background: var(--black); }
+  .pricing-card.gold-card { background: var(--gold); }
+
+  .pricing-tier {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+
+  .pricing-card.dark-card .pricing-tier { color: var(--white); }
+  .pricing-card.gold-card .pricing-tier { color: var(--white); }
+
+  .pricing-price {
+    font-family: 'Crimson Pro', serif;
+    font-size: 40px;
+    font-weight: 600;
+    color: var(--black);
+    line-height: 1;
+  }
+
+  .pricing-card.dark-card .pricing-price,
+  .pricing-card.gold-card .pricing-price { color: var(--white); }
+
+  .pricing-per {
+    font-family: 'Crimson Pro', serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: #888;
+    margin-top: -0.5rem;
+  }
+
+  .pricing-card.dark-card .pricing-per,
+  .pricing-card.gold-card .pricing-per { color: rgba(255,255,255,0.5); }
+
+  .pricing-divider {
+    width: 80px;
+    height: 1px;
+    background: #ccc;
+  }
+
+  .pricing-card.dark-card .pricing-divider { background: #383838; }
+  .pricing-card.gold-card .pricing-divider { background: rgba(255,255,255,0.28); }
+
+  .pricing-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .pricing-features li {
+    font-family: 'Crimson Pro', serif;
+    font-size: 15px;
+    font-weight: 300;
+    color: #555;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.4;
+  }
+
+  .pricing-features li::before { content: "•"; flex-shrink: 0; }
+
+  .pricing-card.dark-card .pricing-features li { color: rgba(255,255,255,0.72); }
+  .pricing-card.gold-card .pricing-features li  { color: rgba(255,255,255,0.84); }
+
+  /* ── CONTACT ── */
+  #contactanos {
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 80vh;
+    padding-top: 60px;
+  }
+
+  .contact-left {
+    padding: 5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .contact-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .contact-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    color: var(--gold);
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+  }
+
+  .contact-divider {
+    width: 80px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .contact-desc {
+    font-family: 'Crimson Pro', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.72);
+    max-width: 380px;
+    line-height: 1.75;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .contact-info-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: transform 0.25s;
+  }
+
+  .contact-info-item:hover { transform: translateX(4px); }
+
+  .contact-info-icon {
+    width: 44px; height: 44px;
+    border-radius: 8px;
+    background: #181818;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.3s;
+  }
+
+  .contact-info-item:hover .contact-info-icon { background: #252525; }
+
+  .contact-info-text {
+    font-family: 'Crimson Pro', serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .contact-right {
+    padding: 5rem 4rem 5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .form-field {
+    background: #181818;
+    border: 1px solid #2a2a2a;
+    height: 56px;
+    width: 100%;
+    padding: 0 1.25rem;
+    font-family: 'Crimson Pro', serif;
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    outline: none;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .form-field:focus {
+    border-color: var(--gold);
+    background: #1e1e1e;
+  }
+
+  .form-field::placeholder { color: rgba(255,255,255,0.28); }
+
+  .form-textarea {
+    height: 120px;
+    padding: 1rem 1.25rem;
+    resize: none;
+  }
+
+  .btn-submit {
+    background: #1e1e1e;
+    border: 1px solid #383838;
+    color: rgba(255,255,255,0.55);
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 18px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.25s;
+  }
+
+  .btn-submit:hover {
+    background: var(--gold);
+    color: var(--white);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid #1e1e1e;
+    padding: 2rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .footer-brand {
+    font-family: 'Anton', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+
+  .footer-copy {
+    font-family: 'Crimson Pro', serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.25rem; gap: 1rem; }
+    .nav-links { gap: 1.2rem; }
+    .nav-phone { display: none; }
+
+    #sobre-nosotros { grid-template-columns: 1fr; }
+    .about-left { padding: 3rem 2rem 1.5rem; }
+    .about-right { padding: 1.5rem 2rem 3rem; }
+
+    #servicios { grid-template-columns: 1fr; }
+    .services-left { padding: 3rem 2rem; }
+
+    #contactanos { grid-template-columns: 1fr; }
+    .contact-left { padding: 3rem 2rem 1.5rem; }
+    .contact-right { padding: 1.5rem 2rem 3rem; }
+
+    .cards-grid, .pricing-grid { grid-template-columns: 1fr; }
+    .services-right { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .services-right { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <img src="Logo Gold Time.jpeg" alt="Gold Time Logo">
+  </div>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#tienda">Tienda</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#plan-de-precios">Plan de Precios</a></li>
+    <li><a href="#sobre-nosotros">Sobre Nosotros</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-icon" aria-label="Buscar">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <button class="nav-icon" aria-label="Carrito">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    </button>
+    <span class="nav-phone">+57 320000000</span>
+    <a href="#contactanos" class="btn-contact-nav">Contáctanos</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <p class="hero-tagline anim fade-in d1">Relojería de lujo · Time is Power</p>
+  <h1 class="hero-title" id="hero-title">GOLD TIME</h1>
+  <p class="hero-subtitle anim fade-up d2">Gold Time no solo mide el tiempo, lo convierte en valor.</p>
+  <a href="#tienda" class="btn-discover anim fade-up d3">Descúbrelo</a>
+</section>
+
+<!-- ABOUT -->
+<section id="sobre-nosotros">
+  <div class="about-left">
+    <div class="about-circle anim scale-in">
+      <span class="about-circle-title">GOLD TIME</span>
+      <span class="about-circle-sub">El tiempo es poder</span>
+    </div>
+  </div>
+  <div class="about-right">
+    <p class="section-label anim fade-up d1">Sobre Nosotros</p>
+    <h2 class="section-title-white anim fade-up d2">QUIÉNES SOMOS</h2>
+    <div class="about-divider anim fade-up d2"></div>
+    <p class="about-desc anim fade-up d3">
+      Una marca de relojería que va más allá de medir el tiempo: representa poder, presencia y control. Para quienes no siguen el ritmo del mundo, sino que lo imponen.
+    </p>
+    <div class="about-items">
+      <div class="about-item anim fade-up d3">
+        <div class="about-num">01</div>
+        <div class="about-item-content">
+          <p class="about-item-title">Poder &amp; Presencia</p>
+          <p class="about-item-text">Cada pieza proyecta seguridad, estatus y autoridad personal.</p>
+        </div>
+      </div>
+      <div class="about-item anim fade-up d4">
+        <div class="about-num">02</div>
+        <div class="about-item-content">
+          <p class="about-item-title">Tiempo Estratégico</p>
+          <p class="about-item-text">El tiempo no se pierde ni se espera — se utiliza con intención.</p>
+        </div>
+      </div>
+      <div class="about-item anim fade-up d5">
+        <div class="about-num">03</div>
+        <div class="about-item-content">
+          <p class="about-item-title">Diseño Minimalista</p>
+          <p class="about-item-text">Diseño minimalista que proyecta presencia sin elementos excesivos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section id="tienda">
+  <p class="section-label-dark anim fade-up">Nuestra Tienda</p>
+  <h2 class="section-title-dark anim fade-up d1">COLECCIONES</h2>
+  <div class="section-divider anim fade-up d1"></div>
+  <p class="section-subtitle anim fade-up d2">Piezas diseñadas para quienes entienden que el tiempo es el activo más valioso.</p>
+  <div class="collection-tabs anim fade-up d2">
+    <button class="tab-btn active" data-tab="esencial">ESENCIAL</button>
+    <button class="tab-btn" data-tab="power">POWER</button>
+    <button class="tab-btn" data-tab="elite">ÉLITE</button>
+  </div>
+
+  <div class="cards-grid tab-content active" id="tab-esencial">
+    <div class="product-card">
+      <div class="product-img-circle">
+        <img src="Invicta Clasico.jpeg" alt="Invicta Clásico">
+      </div>
+      <p class="product-name">INVICTA CLÁSICO</p>
+      <p class="product-desc">Elegancia clásica para el hombre que define su entorno.</p>
+      <p class="product-price">$250.000</p>
+    </div>
+    <div class="product-card">
+      <div class="product-img-circle">
+        <img src="Invicta Azul.jpeg" alt="Invicta Azul">
+      </div>
+      <p class="product-name">INVICTA AZUL</p>
+      <p class="product-desc">Minimalismo puro con un toque de distinción.</p>
+      <p class="product-price">$250.000</p>
+    </div>
+    <div class="product-card">
+      <div class="product-img-circle">
+        <img src="Invicta Dorado.jpeg" alt="Invicta Dorado">
+      </div>
+      <p class="product-name">INVICTA DORADO</p>
+      <p class="product-desc">Diseño versátil para acompañar tus victorias diarias.</p>
+      <p class="product-price">$250.000</p>
+    </div>
+  </div>
+
+  <div class="cards-grid tab-content" id="tab-power">
+    <div class="product-card dark">
+      <div class="product-img-circle">
+        <img src="Combo Boos.jpeg" alt="Combo Boos">
+      </div>
+      <p class="product-name">COMBO BOOS</p>
+      <p class="product-desc">El símbolo definitivo de autoridad y sofisticación.</p>
+      <p class="product-price">$500.000</p>
+    </div>
+    <div class="product-card dark">
+      <div class="product-img-circle">
+        <img src="Combo Polo.jpeg" alt="Combo Polo">
+      </div>
+      <p class="product-name">COMBO POLO</p>
+      <p class="product-desc">Oscuridad absoluta que refleja un poder inquebrantable.</p>
+      <p class="product-price">$500.000</p>
+    </div>
+    <div class="product-card dark">
+      <div class="product-img-circle">
+        <img src="Combo Junior.jpeg" alt="Combo Junior">
+      </div>
+      <p class="product-name">COMBO JUNIOR</p>
+      <p class="product-desc">Precisión milimétrica para quienes controlan cada segundo.</p>
+      <p class="product-price">$500.000</p>
+    </div>
+  </div>
+
+  <div class="cards-grid tab-content" id="tab-elite">
+    <div class="product-card gold-bg">
+      <div class="product-img-circle">
+        <img src="Combo Rolex.jpeg" alt="Combo Rolex">
+      </div>
+      <p class="product-name">COMBO ROLEX</p>
+      <p class="product-desc">Para quienes imponen su propio ritmo, sin concesiones.</p>
+      <p class="product-price">$1.000.000</p>
+    </div>
+    <div class="product-card gold-bg">
+      <div class="product-img-circle">
+        <img src="Combo CH Men.jpeg" alt="Combo CH Men">
+      </div>
+      <p class="product-name">COMBO CH MEN</p>
+      <p class="product-desc">Baño de oro para destacar en la cima del éxito.</p>
+      <p class="product-price">$1.200.000</p>
+    </div>
+    <div class="product-card gold-bg">
+      <div class="product-img-circle">
+        <img src="Combo D`orsay.jpeg" alt="Combo D'orsay">
+      </div>
+      <p class="product-name">COMBO D'ORSAY</p>
+      <p class="product-desc">La obra maestra de Gold Time, exclusiva y numerada.</p>
+      <p class="product-price">$1.500.000</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="servicios">
+  <div class="services-left">
+    <p class="section-label anim fade-up d1">Servicios</p>
+    <h2 class="services-title anim fade-up d2">LO QUE<br>OFRECEMOS</h2>
+    <div class="about-divider anim fade-up d2"></div>
+    <p class="services-desc anim fade-up d3">
+      Cada interacción con Gold Time está diseñada para ser tan precisa como nuestros relojes.
+    </p>
+    <a href="#contactanos" class="btn-contact-services anim fade-up d4">Contáctanos</a>
+  </div>
+  <div class="services-right">
+    <div class="service-card anim fade-up d2">
+      <div class="service-icon">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7D6900" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      </div>
+      <p class="service-name">Mantenimiento</p>
+      <p class="service-text">Servicio técnico certificado para conservar el rendimiento y la apariencia de tu pieza.</p>
+    </div>
+    <div class="service-card anim fade-up d3">
+      <div class="service-icon">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7D6900" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </div>
+      <p class="service-name">Personalización</p>
+      <p class="service-text">Graba tu nombre, fecha o mensaje. Convierte tu reloj en un objeto único e irrepetible.</p>
+    </div>
+    <div class="service-card anim fade-up d4">
+      <div class="service-icon">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7D6900" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      </div>
+      <p class="service-name">Empaque Premium</p>
+      <p class="service-text">Presentación de lujo en caja exclusiva, ideal para regalo o colección.</p>
+    </div>
+    <div class="service-card anim fade-up d5">
+      <div class="service-icon">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7D6900" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+      </div>
+      <p class="service-name">Garantía Extendida</p>
+      <p class="service-text">Cobertura completa contra defectos de fabricación y materiales.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="plan-de-precios">
+  <p class="section-label-dark anim fade-up">Plan de Precios</p>
+  <h2 class="section-title-dark anim fade-up d1">ELIGE TU NIVEL</h2>
+  <div class="section-divider anim fade-up d1"></div>
+  <p class="section-subtitle anim fade-up d2">Planes diseñados para cada tipo de coleccionista y amante del lujo.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card anim fade-up d2">
+      <p class="pricing-tier">Esencial</p>
+      <p class="pricing-price">$250.000</p>
+      <p class="pricing-per">precio base · por pieza</p>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>Reloj de colección básico</li>
+        <li>Caja estándar</li>
+        <li>Garantía de 6 meses</li>
+      </ul>
+    </div>
+    <div class="pricing-card dark-card anim fade-up d3">
+      <p class="pricing-tier">Power</p>
+      <p class="pricing-price">$500.000</p>
+      <p class="pricing-per">precio base · por pieza</p>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>1 reloj edición limitada</li>
+        <li>Empaque premium</li>
+        <li>Personalización incluida</li>
+        <li>Garantía de 1 año</li>
+      </ul>
+    </div>
+    <div class="pricing-card gold-card anim fade-up d4">
+      <p class="pricing-tier">Élite</p>
+      <p class="pricing-price">$1.000.000</p>
+      <p class="pricing-per">precio base · por pieza</p>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>Pieza numerada exclusiva</li>
+        <li>Caja coleccionista</li>
+        <li>Garantía vitalicia</li>
+        <li>Atención VIP personalizada</li>
+        <li>Mantenimiento anual gratis</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contactanos">
+  <div class="contact-left">
+    <p class="contact-label anim fade-up d1">Contáctanos</p>
+    <h2 class="contact-title anim fade-up d2">HABLEMOS<br>DE PODER.</h2>
+    <div class="contact-divider anim fade-up d2"></div>
+    <p class="contact-desc anim fade-up d3">
+      ¿Listo para hacer del tiempo tu activo más valioso? Estamos aquí.
+    </p>
+    <div class="contact-info">
+      <div class="contact-info-item anim fade-up d3">
+        <div class="contact-info-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7D6900" stroke-width="1.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.06 6.06l1.24-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <span class="contact-info-text">+57 300 200 0000</span>
+      </div>
+      <div class="contact-info-item anim fade-up d4">
+        <div class="contact-info-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7D6900" stroke-width="1.5" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <span class="contact-info-text">GoldTime22@gmail.com</span>
+      </div>
+      <div class="contact-info-item anim fade-up d5">
+        <div class="contact-info-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7D6900" stroke-width="1.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <span class="contact-info-text">Riohacha, La Guajira, Colombia</span>
+      </div>
+      <div class="contact-info-item anim fade-up d6">
+        <div class="contact-info-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7D6900" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+        <span class="contact-info-text">@GoldTime.com</span>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right anim fade-right">
+    <input class="form-field" type="text" placeholder="Tu nombre">
+    <input class="form-field" type="email" placeholder="Tu correo electrónico">
+    <input class="form-field" type="tel" placeholder="Tu teléfono">
+    <textarea class="form-field form-textarea" placeholder="Tu mensaje"></textarea>
+    <button class="btn-submit">Contáctanos</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">GOLD TIME</span>
+  <span class="footer-copy">© 2025 Gold Time. Todos los derechos reservados.</span>
+</footer>
+
+<script>
+  // ── HERO TITLE: letter-by-letter animation ──
+  (function(){
+    const title = document.getElementById('hero-title');
+    const text = title.textContent;
+    title.textContent = '';
+    text.split('').forEach((ch, i) => {
+      const span = document.createElement('span');
+      span.className = 'hero-letter';
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      span.style.animationDelay = (0.1 + i * 0.055) + 's';
+      title.appendChild(span);
+    });
+  })();
+
+  // ── NAVBAR: shadow on scroll ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // ── SCROLL ANIMATIONS: IntersectionObserver ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.anim').forEach(el => observer.observe(el));
+
+  // ── TABS LOGIC ──
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      
+      btn.classList.add('active');
+      const targetId = 'tab-' + btn.getAttribute('data-tab');
+      document.getElementById(targetId).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
